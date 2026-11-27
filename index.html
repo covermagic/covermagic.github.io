@@ -1,353 +1,59 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>covermagic</title>
-    <meta name="description" content="Портфолио covermagic. Изучаю C++ и кибербезопасность. Проекты для Windows и Linux.">
-    <meta property="og:title" content="covermagic | Cybersecurity & OSINT">
-    <meta property="og:description" content="Портфолио covermagic. Изучаю C++ и кибербезопасность. Проекты для Windows и Linux.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://covermagic.github.io">
-    <meta property="og:image" content="https://covermagic.github.io/og-image.jpg">
-    <link rel="icon" type="image/png" href="favicon.png">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg: #09090b;
-            --panel: #121214;
-            --panel-hover: #18181b;
-            --text: #e4e4e7;
-            --text-muted: #a1a1aa;
-            --accent: #22d3ee;
-            --accent-dim: rgba(34, 211, 238, 0.1);
-            --border: #27272a;
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
-        body {
-            background-color: var(--bg);
-            background-image: radial-gradient(circle at 15% 50%, rgba(34, 211, 238, 0.03), transparent 30%), radial-gradient(circle at 85% 30%, rgba(34, 211, 238, 0.03), transparent 30%);
-            color: var(--text); line-height: 1.6; position: relative; overflow-x: hidden; isolation: isolate;
-        }
-        #bg-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
-        @media (prefers-reduced-motion: reduce) { #bg-canvas { display: none; } }
-        a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
-        a:hover { opacity: 0.8; }
-        a:focus-visible, .btn:focus-visible, .language-switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
-        .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; position: relative; z-index: 1; }
-        .utility-bar { display: flex; justify-content: flex-end; margin-bottom: 14px; }
-        .language-switch {
-            display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 7px;
-            border: 1px solid var(--border); background: rgba(18,18,20,.82); color: var(--text-muted);
-            font-size: .82rem; font-weight: 600; cursor: pointer; transition: color .2s, border-color .2s, background .2s;
-        }
-        .language-switch:hover { color: var(--accent); border-color: var(--accent); background: var(--accent-dim); }
-        .language-switch svg { width: 16px; height: 16px; }
-        header { display: flex; align-items: center; gap: 25px; margin-bottom: 60px; padding-bottom: 40px; border-bottom: 1px solid var(--border); }
-        .avatar { width: 100px; height: 100px; border-radius: 12px; object-fit: cover; border: 1px solid var(--border); background: var(--panel); }
-        .bio h1 { font-size: 2rem; color: #fff; font-weight: 700; margin-bottom: 5px; }
-        .bio .role { font-size: 1.1rem; color: var(--accent); margin-bottom: 5px; font-weight: 500; }
-        .bio .tagline { font-size: .95rem; color: var(--text); margin-bottom: 15px; }
-        .links a { display: inline-block; margin-right: 15px; font-weight: 600; font-size: .9rem; color: var(--text-muted); }
-        .links a:hover { color: var(--accent); }
-        section { margin-bottom: 60px; }
-        h2.section-title { font-size: 1.2rem; font-weight: 600; color: #fff; margin-bottom: 25px; display: flex; align-items: center; gap: 10px; }
-        h2.section-title::before { content: ''; display: inline-block; width: 4px; height: 16px; background: var(--accent); border-radius: 2px; }
-        .about-text p { font-size: 1rem; color: var(--text-muted); margin-bottom: 15px; max-width: 750px; }
-        .about-text p:last-child { margin-bottom: 0; }
-        .learning-list { list-style: none; display: grid; gap: 12px; }
-        .learning-list li { background: var(--panel); border: 1px solid var(--border); padding: 15px 20px; border-radius: 8px; font-size: .95rem; display: flex; align-items: center; transition: border-color .2s; }
-        .learning-list li:hover { border-color: var(--border); background: var(--panel-hover); }
-        .learning-list li::before { content: '↗'; color: var(--accent); margin-right: 12px; font-weight: bold; }
-        .projects-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
-        .project-card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 25px; transition: border-color .2s, transform .2s; }
-        .project-card:hover { border-color: var(--accent); transform: translateY(-2px); }
-        .project-card.featured { border-color: rgba(34, 211, 238, .4); background: linear-gradient(180deg, rgba(34, 211, 238, .05) 0%, var(--panel) 100%); }
-        .featured-badge { display: inline-block; font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); background: var(--accent-dim); padding: 4px 8px; border-radius: 4px; margin-bottom: 15px; }
-        .project-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
-        .project-title { font-size: 1.2rem; color: #fff; font-weight: 600; }
-        .project-stack { font-size: .8rem; color: var(--text-muted); background: rgba(255,255,255,.05); padding: 4px 10px; border-radius: 20px; white-space: nowrap; }
-        .project-desc { font-size: .95rem; color: var(--text-muted); margin-bottom: 20px; }
-        .project-desc code { background: rgba(255,255,255,.05); padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: .9em; color: var(--text); }
-        .project-links { display: flex; gap: 12px; }
-        .btn { display: inline-block; background: transparent; color: var(--text); border: 1px solid var(--border); padding: 8px 16px; font-size: .9rem; font-weight: 500; border-radius: 6px; transition: all .2s; }
-        .btn:hover { background: var(--border); color: #fff; }
-        .btn-primary { background: var(--accent-dim); border-color: var(--accent); color: var(--accent); }
-        .btn-primary:hover { background: var(--accent); color: var(--bg); }
-        .stack-panel { padding: 24px; background: linear-gradient(145deg, rgba(34,211,238,.055), var(--panel) 48%); border: 1px solid var(--border); border-radius: 10px; }
-        .stack-intro { color: var(--text-muted); font-size: .94rem; margin: -8px 0 20px; }
-        .stack-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-        .stack-item { min-height: 88px; padding: 14px 12px; display: flex; align-items: center; gap: 12px; border: 1px solid var(--border); border-radius: 8px; background: rgba(9,9,11,.48); transition: border-color .2s, transform .2s, background .2s; }
-        .stack-item:hover { border-color: rgba(34,211,238,.55); background: var(--panel-hover); transform: translateY(-2px); }
-        .stack-icon { width: 36px; height: 36px; flex: 0 0 36px; display: grid; place-items: center; border-radius: 8px; color: var(--accent); background: var(--accent-dim); font-size: .72rem; font-weight: 700; letter-spacing: -.04em; }
-        .stack-icon svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-        .stack-name { color: var(--text); font-size: .88rem; font-weight: 600; line-height: 1.25; }
-        .stack-group { display: block; color: var(--text-muted); font-size: .68rem; font-weight: 400; margin-top: 3px; }
-        .contacts-box { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 30px; display: flex; flex-direction: column; gap: 15px; }
-        .contacts-links { display: flex; gap: 20px; flex-wrap: wrap; }
-        .contacts-links a { display: flex; align-items: center; gap: 8px; font-weight: 500; }
-        .contacts-note { font-size: .9rem; color: var(--text-muted); margin-top: 10px; font-style: italic; }
-        footer { border-top: 1px solid var(--border); padding: 30px 0; text-align: center; font-size: .9rem; color: var(--text-muted); }
-        footer span { color: var(--accent); }
-        @media (max-width: 700px) { .stack-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-        @media (max-width: 600px) {
-            .container { padding: 24px 16px; }
-            header { flex-direction: column; text-align: center; gap: 15px; }
-            .links a { margin: 0 10px; }
-            .project-header { flex-direction: column; gap: 10px; }
-            .contacts-links { flex-direction: column; gap: 12px; }
-            .stack-panel { padding: 18px; }
-            .stack-grid { gap: 9px; }
-            .stack-item { min-height: 76px; padding: 10px 9px; gap: 9px; }
-            .stack-icon { width: 32px; height: 32px; flex-basis: 32px; }
-            .stack-name { font-size: .8rem; }
-        }
-        @media (max-width: 360px) { .stack-grid { grid-template-columns: 1fr; } }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>covermagic | Cybersecurity</title>
+<meta name="description" content="Портфолио covermagic: C++, системное программирование и кибербезопасность. Проекты для Windows и Linux.">
+<meta name="author" content="covermagic">
+<meta name="theme-color" content="#09090b">
+<link rel="canonical" href="https://covermagic.github.io/">
+<meta property="og:title" content="covermagic | Cybersecurity &amp; Systems Programming">
+<meta property="og:description" content="Портфолио covermagic: C++, системное программирование и кибербезопасность. Проекты для Windows и Linux.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://covermagic.github.io/">
+<meta property="og:site_name" content="covermagic | Cybersecurity">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:image" content="https://covermagic.github.io/avatar.jpg">
+<meta property="og:image:secure_url" content="https://covermagic.github.io/avatar.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="covermagic — cybersecurity portfolio">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="covermagic | Cybersecurity &amp; Systems Programming">
+<meta name="twitter:description" content="C++, системное программирование и кибербезопасность. Проекты для Windows и Linux.">
+<meta name="twitter:image" content="https://covermagic.github.io/avatar.jpg">
+<meta name="twitter:image:alt" content="covermagic — cybersecurity portfolio">
+<link rel="icon" type="image/png" href="favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#09090b;--panel:#121214;--panel-hover:#18181b;--text:#e4e4e7;--text-muted:#a1a1aa;--accent:#22d3ee;--accent-dim:rgba(34,211,238,.1);--border:#27272a}*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif}body{background-color:var(--bg);background-image:radial-gradient(circle at 15% 50%,rgba(34,211,238,.03),transparent 30%),radial-gradient(circle at 85% 30%,rgba(34,211,238,.03),transparent 30%);color:var(--text);line-height:1.6;position:relative;overflow-x:hidden;isolation:isolate}#bg-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}@media(prefers-reduced-motion:reduce){#bg-canvas{display:none}}a{color:var(--accent);text-decoration:none;transition:opacity .2s}a:hover{opacity:.8}a:focus-visible,.btn:focus-visible,.language-switch:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}.container{max-width:900px;margin:0 auto;padding:40px 20px;position:relative;z-index:1}.utility-bar{display:flex;justify-content:flex-end;margin-bottom:14px}.language-switch{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid var(--border);border-radius:7px;background:rgba(18,18,20,.82);color:var(--text-muted);font-size:.82rem;font-weight:600;cursor:pointer}.language-switch:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-dim)}.language-switch svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5}header{display:flex;align-items:center;gap:25px;margin-bottom:60px;padding-bottom:40px;border-bottom:1px solid var(--border)}.avatar{width:100px;height:100px;border-radius:12px;object-fit:cover;border:1px solid var(--border);background:var(--panel)}.bio h1{font-size:2rem;color:#fff;font-weight:700;margin-bottom:5px}.bio .role{font-size:1.1rem;color:var(--accent);margin-bottom:5px;font-weight:500}.bio .tagline{font-size:.95rem;color:var(--text);margin-bottom:15px}.links a{display:inline-block;margin-right:15px;font-weight:600;font-size:.9rem;color:var(--text-muted)}.links a:hover{color:var(--accent)}section{margin-bottom:60px}h2.section-title{font-size:1.2rem;font-weight:600;color:#fff;margin-bottom:25px;display:flex;align-items:center;gap:10px}h2.section-title:before{content:'';display:inline-block;width:4px;height:16px;background:var(--accent);border-radius:2px}.about-text p{font-size:1rem;color:var(--text-muted);margin-bottom:15px;max-width:750px}.about-text p:last-child{margin-bottom:0}.learning-list{list-style:none;display:grid;gap:12px}.learning-list li{background:var(--panel);border:1px solid var(--border);padding:15px 20px;border-radius:8px;font-size:.95rem;display:flex;align-items:center}.learning-list li:before{content:'↗';color:var(--accent);margin-right:12px;font-weight:bold}.projects-grid{display:grid;grid-template-columns:1fr;gap:20px}.project-card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:25px;transition:border-color .2s,transform .2s}.project-card:hover{border-color:var(--accent);transform:translateY(-2px)}.project-card.featured{border-color:rgba(34,211,238,.4);background:linear-gradient(180deg,rgba(34,211,238,.05),var(--panel))}.featured-badge{display:inline-block;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--accent);background:var(--accent-dim);padding:4px 8px;border-radius:4px;margin-bottom:15px}.project-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}.project-title{font-size:1.2rem;color:#fff;font-weight:600}.project-stack{font-size:.8rem;color:var(--text-muted);background:rgba(255,255,255,.05);padding:4px 10px;border-radius:20px;white-space:nowrap}.project-desc{font-size:.95rem;color:var(--text-muted);margin-bottom:20px}.project-desc code{background:rgba(255,255,255,.05);padding:2px 6px;border-radius:4px;font-family:monospace;font-size:.9em;color:var(--text)}.project-links{display:flex;gap:12px}.btn{display:inline-block;background:transparent;color:var(--text);border:1px solid var(--border);padding:8px 16px;font-size:.9rem;font-weight:500;border-radius:6px;transition:all .2s}.btn:hover{background:var(--border);color:#fff}.btn-primary{background:var(--accent-dim);border-color:var(--accent);color:var(--accent)}.btn-primary:hover{background:var(--accent);color:var(--bg)}.stack-panel{padding:24px;background:linear-gradient(145deg,rgba(34,211,238,.055),var(--panel) 48%);border:1px solid var(--border);border-radius:10px}.stack-intro{color:var(--text-muted);font-size:.94rem;margin:-8px 0 20px}.stack-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.stack-item{min-height:88px;padding:14px 12px;display:flex;align-items:center;gap:12px;border:1px solid var(--border);border-radius:8px;background:rgba(9,9,11,.48);transition:border-color .2s,transform .2s}.stack-item:hover{border-color:rgba(34,211,238,.55);background:var(--panel-hover);transform:translateY(-2px)}.stack-icon{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border-radius:8px;color:var(--accent);background:var(--accent-dim);font-size:.72rem;font-weight:700}.stack-icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.stack-name{color:var(--text);font-size:.88rem;font-weight:600;line-height:1.25}.stack-group{display:block;color:var(--text-muted);font-size:.68rem;font-weight:400;margin-top:3px}.contacts-box{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:30px;display:flex;flex-direction:column;gap:16px}.contacts-links{display:flex;gap:20px;flex-wrap:wrap}.contacts-links a{font-weight:500}.contacts-note{font-size:.9rem;color:var(--text-muted);font-style:italic}.contact-divider{border:0;border-top:1px solid var(--border);margin:2px 0}.contact-form{display:grid;grid-template-columns:1fr 1fr;gap:16px}.form-field{display:flex;flex-direction:column;gap:7px}.form-field.full-width,.form-actions{grid-column:1/-1}.form-field label{color:var(--text);font-size:.88rem;font-weight:500}.form-field input,.form-field select,.form-field textarea{width:100%;border:1px solid var(--border);border-radius:7px;background:#0b0b0e;color:var(--text);padding:11px 12px;font-size:.92rem;line-height:1.5}.form-field input::placeholder,.form-field textarea::placeholder{color:#71717a}.form-field textarea{min-height:130px;resize:vertical}.form-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.contact-form .btn-primary{cursor:pointer;font-family:inherit}.form-hint,.form-status{font-size:.82rem;color:var(--text-muted)}.form-status:empty{display:none}footer{border-top:1px solid var(--border);padding:30px 0;text-align:center;font-size:.9rem;color:var(--text-muted)}footer span{color:var(--accent)}@media(max-width:700px){.stack-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.container{padding:24px 16px}header{flex-direction:column;text-align:center;gap:15px}.links a{margin:0 10px}.project-header{flex-direction:column;gap:10px}.contacts-links{flex-direction:column;gap:12px}.stack-panel{padding:18px}.stack-grid{gap:9px}.stack-item{min-height:76px;padding:10px 9px;gap:9px}.stack-icon{width:32px;height:32px;flex-basis:32px}.stack-name{font-size:.8rem}.contact-form{grid-template-columns:1fr}.form-field.full-width,.form-actions{grid-column:auto}.contacts-box{padding:22px}}@media(max-width:360px){.stack-grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-    <canvas id="bg-canvas" aria-hidden="true"></canvas>
-    <div class="container">
-        <div class="utility-bar">
-            <button class="language-switch" id="language-switch" type="button" aria-label="Switch language to English">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg>
-                <span id="language-label">EN</span>
-            </button>
-        </div>
-        <header>
-            <img src="avatar.jpg" alt="covermagic" class="avatar" onerror="this.src='https://via.placeholder.com/100/121214/22d3ee?text=CM'">
-            <div class="bio">
-                <h1>covermagic</h1>
-                <div class="role" data-i18n="role">Младший специалист по кибербезопасности</div>
-                <div class="tagline" data-i18n="tagline">Пишу системные утилиты, исследую сети и ищу уязвимости.</div>
-                <div class="links">
-                    <a href="https://github.com/covermagic" target="_blank" rel="noopener noreferrer">GitHub</a>
-                    <a href="https://t.me/ural_tourists" target="_blank" rel="noopener noreferrer">Telegram</a>
-                    <a href="mailto:covermagic.dev@gmail.com">Email</a>
-                </div>
-            </div>
-        </header>
-        <section>
-            <h2 class="section-title" data-i18n="aboutTitle">Обо мне</h2>
-            <div class="about-text">
-                <p data-i18n="aboutOne">Занимаюсь кибербезопасностью с упором на системное программирование и анализ уязвимостей. Изучаю архитектуру Windows и Linux, пишу инструменты для мониторинга и защиты информации.</p>
-                <p data-i18n="aboutTwo">Постоянно учусь новому и открыт к сложным задачам в сфере информационной безопасности.</p>
-            </div>
-        </section>
-        <section>
-            <h2 class="section-title" data-i18n="stackTitle">Стек технологий</h2>
-            <div class="stack-panel">
-                <p class="stack-intro" data-i18n="stackIntro">Инструменты и технологии, с которыми я работаю и развиваюсь.</p>
-                <div class="stack-grid">
-                    <div class="stack-item"><span class="stack-icon" aria-hidden="true">C++</span><span class="stack-name">C++<span class="stack-group" data-i18n="systems">Системное программирование</span></span></div>
-                    <div class="stack-item"><span class="stack-icon" aria-hidden="true">Py</span><span class="stack-name">Python<span class="stack-group" data-i18n="scripting">Скрипты и автоматизация</span></span></div>
-                    <div class="stack-item"><span class="stack-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="7"></rect><rect x="13" y="4" width="8" height="7"></rect><rect x="3" y="13" width="8" height="7"></rect><rect x="13" y="13" width="8" height="7"></rect></svg></span><span class="stack-name">WinAPI<span class="stack-group" data-i18n="windowsApi">Windows API</span></span></div>
-                    <div class="stack-item"><span class="stack-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7h3l2 10h8l3-7H7"></path><circle cx="10" cy="20" r="1"></circle><circle cx="17" cy="20" r="1"></circle></svg></span><span class="stack-name">WinSock2<span class="stack-group" data-i18n="networking">Сетевое программирование</span></span></div>
-                    <div class="stack-item"><span class="stack-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 7v5c0 5 3.4 8 8 9 4.6-1 8-4 8-9V7l-8-4Z"></path><path d="M8 12h8M12 8v8"></path></svg></span><span class="stack-name">Linux<span class="stack-group" data-i18n="operatingSystem">Операционная система</span></span></div>
-                    <div class="stack-item"><span class="stack-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 18-6-6 6-6M15 6l6 6-6 6M14 4l-4 16"></path></svg></span><span class="stack-name">Git<span class="stack-group" data-i18n="versionControl">Контроль версий</span></span></div>
-                    <div class="stack-item"><span class="stack-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v5c0 5 3.2 8.3 8 10 4.8-1.7 8-5 8-10V6l-8-3Z"></path><circle cx="12" cy="11" r="3"></circle><path d="M12 8v6M9 11h6"></path></svg></span><span class="stack-name">MITRE ATT&amp;CK<span class="stack-group" data-i18n="framework">Матрица техник и тактик</span></span></div>
-                </div>
-            </div>
-        </section>
-        <section>
-            <h2 class="section-title" data-i18n="learningTitle">Сейчас изучаю</h2>
-            <ul class="learning-list">
-                <li><a href="https://academy.cyberyozh.com/blog?category=osint" target="_blank" rel="noopener noreferrer" data-i18n="learningOsint">OSINT-разведка (курс от CyberYozh)</a></li>
-                <li><a href="https://learn.microsoft.com/ru-ru/cpp/windows/" target="_blank" rel="noopener noreferrer" data-i18n="learningCpp">Разработка системных утилит на C++ (MS Learn)</a></li>
-                <li><a href="https://www.coursera.org/learn/cybersecurity" target="_blank" rel="noopener noreferrer" data-i18n="learningSecurity">Основы кибербезопасности (Coursera)</a></li>
-            </ul>
-        </section>
-        <section>
-            <h2 class="section-title" data-i18n="projectsTitle">Основные проекты</h2>
-            <div class="projects-grid">
-                <div class="project-card featured">
-                    <div class="featured-badge" data-i18n="featured">Главный проект</div>
-                    <div class="project-header"><div class="project-title">KRYPT-OS (PoC)</div><div class="project-stack">C++ / WinAPI</div></div>
-                    <div class="project-desc" data-i18n="projectKrypt">Proof-of-Concept шифровальщика на C++. Обход защиты Windows, удаление теневых копий, вызов BSOD. Песочница Recorded Future присвоила образцу оценку 9/10 (Threat Level: Likely Malicious). Детали в PDF-отчете.</div>
-                    <div class="project-links"><a href="Malware_Analysis_Report_KRYPT-OS.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="pdfReport">PDF-отчет</a><a href="https://github.com/covermagic/KRYPT-OS" target="_blank" rel="noopener noreferrer" class="btn">GitHub</a></div>
-                </div>
-                <div class="project-card">
-                    <div class="project-header"><div class="project-title">Network Node Analyzer</div><div class="project-stack">C++ / WinSock2</div></div>
-                    <div class="project-desc" data-i18n="projectNetwork">Консольный сниффер на C++. Перехватывает IP-пакеты, парсит заголовки (IP, протокол, размер) и выводит статистику в реальном времени.</div>
-                    <div class="project-links"><a href="https://github.com/covermagic/network-node-analyzer" target="_blank" rel="noopener noreferrer" class="btn">GitHub</a></div>
-                </div>
-                <div class="project-card">
-                    <div class="project-header"><div class="project-title">Process Injector (PoC)</div><div class="project-stack">C++ / Red Team</div></div>
-                    <div class="project-desc" data-i18n="projectInjector">Proof-of-Concept внедрения шелл-кода в адресное пространство процесса (notepad.exe). Демонстрирует VirtualAllocEx, WriteProcessMemory и CreateRemoteThread с динамическим получением адреса функции.</div>
-                    <div class="project-links"><a href="https://github.com/covermagic/Advanced-Process-Injector" target="_blank" rel="noopener noreferrer" class="btn">GitHub</a></div>
-                </div>
-                <div class="project-card">
-                    <div class="project-header"><div class="project-title">Linux File Integrity Monitor</div><div class="project-stack">C++ / Linux</div></div>
-                    <div class="project-desc" data-i18n="projectLinux">Инструмент для мониторинга изменений файловой системы в реальном времени через API <code>inotify</code>. Основа для HIDS (Host-based Intrusion Detection System).</div>
-                    <div class="project-links"><a href="https://github.com/covermagic/linux-file-monitor" target="_blank" rel="noopener noreferrer" class="btn">GitHub</a></div>
-                </div>
-            </div>
-        </section>
-        <section>
-            <h2 class="section-title" data-i18n="contactsTitle">Контакты</h2>
-            <div class="contacts-box">
-                <div class="contacts-links">
-                    <a href="https://github.com/covermagic" target="_blank" rel="noopener noreferrer">GitHub.</a>
-                    <a href="https://t.me/ural_tourists" target="_blank" rel="noopener noreferrer">Telegram.</a>
-                    <a href="mailto:covermagic.dev@gmail.com">Email.</a>
-                </div>
-                <div class="contacts-note" data-i18n="contactNote">Готов к предложениям, вопросам и совместным проектам в сфере ИБ.</div>
-            </div>
-        </section>
-        <footer><p>© 2026 covermagic. <span>Zero trust.</span></p></footer>
-    </div>
-    <script>
-        const translations = {
-            en: {
-                role: 'Junior Cybersecurity Specialist', tagline: 'I build system utilities, explore networks, and study vulnerabilities.',
-                aboutTitle: 'About me', aboutOne: 'I focus on cybersecurity, with an emphasis on systems programming and vulnerability analysis. I study Windows and Linux internals and build tools for monitoring and information security.',
-                aboutTwo: 'I am always learning and open to challenging information security projects.', stackTitle: 'Tech Stack',
-                stackIntro: 'Tools and technologies I work with and continue to develop in.', systems: 'Systems programming', scripting: 'Scripting & automation', windowsApi: 'Windows API',
-                networking: 'Network programming', operatingSystem: 'Operating system', versionControl: 'Version control', framework: 'Tactics & techniques framework',
-                learningTitle: 'Currently learning', learningOsint: 'OSINT (CyberYozh course)', learningCpp: 'C++ systems utility development (MS Learn)', learningSecurity: 'Cybersecurity fundamentals (Coursera)',
-                projectsTitle: 'Featured projects', featured: 'Featured project', pdfReport: 'PDF report',
-                projectKrypt: 'A C++ ransomware proof of concept. Demonstrates Windows security evasion, shadow copy removal, and triggering a BSOD. Recorded Future sandbox rated the sample 9/10 (Threat Level: Likely Malicious). See the PDF report for details.',
-                projectNetwork: 'A C++ console network analyzer that captures IP packets, parses headers (IP, protocol, size), and displays real-time statistics.',
-                projectInjector: 'A proof of concept demonstrating code injection into a process address space (notepad.exe), including VirtualAllocEx, WriteProcessMemory, and CreateRemoteThread with dynamic function address resolution.',
-                projectLinux: 'A tool for real-time filesystem change monitoring using the <code>inotify</code> API. A foundation for a HIDS (Host-based Intrusion Detection System).',
-                contactsTitle: 'Contact', contactNote: 'Open to opportunities, questions, and collaborative information security projects.'
-            },
-            ru: {
-                role: 'Младший специалист по кибербезопасности', tagline: 'Пишу системные утилиты, исследую сети и ищу уязвимости.',
-                aboutTitle: 'Обо мне', aboutOne: 'Занимаюсь кибербезопасностью с упором на системное программирование и анализ уязвимостей. Изучаю архитектуру Windows и Linux, пишу инструменты для мониторинга и защиты информации.',
-                aboutTwo: 'Постоянно учусь новому и открыт к сложным задачам в сфере информационной безопасности.', stackTitle: 'Стек технологий',
-                stackIntro: 'Инструменты и технологии, с которыми я работаю и развиваюсь.', systems: 'Системное программирование', scripting: 'Скрипты и автоматизация', windowsApi: 'Windows API',
-                networking: 'Сетевое программирование', operatingSystem: 'Операционная система', versionControl: 'Контроль версий', framework: 'Матрица техник и тактик',
-                learningTitle: 'Сейчас изучаю', learningOsint: 'OSINT-разведка (курс от CyberYozh)', learningCpp: 'Разработка системных утилит на C++ (MS Learn)', learningSecurity: 'Основы кибербезопасности (Coursera)',
-                projectsTitle: 'Основные проекты', featured: 'Главный проект', pdfReport: 'PDF-отчет',
-                projectKrypt: 'Proof-of-Concept шифровальщика на C++. Обход защиты Windows, удаление теневых копий, вызов BSOD. Песочница Recorded Future присвоила образцу оценку 9/10 (Threat Level: Likely Malicious). Детали в PDF-отчете.',
-                projectNetwork: 'Консольный сниффер на C++. Перехватывает IP-пакеты, парсит заголовки (IP, протокол, размер) и выводит статистику в реальном времени.',
-                projectInjector: 'Proof-of-Concept внедрения шелл-кода в адресное пространство процесса (notepad.exe). Демонстрирует VirtualAllocEx, WriteProcessMemory и CreateRemoteThread с динамическим получением адреса функции.',
-                projectLinux: 'Инструмент для мониторинга изменений файловой системы в реальном времени через API <code>inotify</code>. Основа для HIDS (Host-based Intrusion Detection System).',
-                contactsTitle: 'Контакты', contactNote: 'Готов к предложениям, вопросам и совместным проектам в сфере ИБ.'
-            }
-        };
-        const languageButton = document.getElementById('language-switch');
-        const languageLabel = document.getElementById('language-label');
-        function setLanguage(language) {
-            const strings = translations[language];
-            document.documentElement.lang = language;
-            document.querySelectorAll('[data-i18n]').forEach((element) => {
-                const value = strings[element.dataset.i18n];
-                if (value !== undefined) element.innerHTML = value;
-            });
-            languageLabel.textContent = language === 'ru' ? 'EN' : 'RU';
-            languageButton.setAttribute('aria-label', language === 'ru' ? 'Switch language to English' : 'Переключить язык на русский');
-            document.title = language === 'ru' ? 'covermagic | Cybersecurity' : 'covermagic | Cybersecurity';
-            document.querySelector('meta[name="description"]').content = language === 'ru'
-                ? 'Портфолио covermagic. Изучаю C++ и кибербезопасность. Проекты для Windows и Linux.'
-                : 'The portfolio of covermagic. Exploring C++ and cybersecurity. Projects for Windows and Linux.';
-            try { localStorage.setItem('portfolio-language', language); } catch (_) {}
-        }
-        languageButton.addEventListener('click', () => setLanguage(document.documentElement.lang === 'ru' ? 'en' : 'ru'));
-        let savedLanguage = 'ru';
-        try { savedLanguage = localStorage.getItem('portfolio-language') || 'ru'; } catch (_) {}
-        if (savedLanguage === 'en') setLanguage('en');
-
-        document.addEventListener('DOMContentLoaded', () => {
-            const canvas = document.getElementById('bg-canvas');
-            if (!canvas) return;
-            const ctx = canvas.getContext('2d');
-            let width, height;
-            let particles = [];
-            let mouse = { x: null, y: null, radius: 150 };
-            let clicks = [];
-            let animationFrameId;
-            let isPaused = false;
-            let isMobile = window.innerWidth < 768;
-            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            if (prefersReducedMotion) { canvas.style.display = 'none'; return; }
-            const accentColor = '34, 211, 238';
-            const baseColor = '148, 163, 184';
-            const particleSpeed = 0.3;
-            function resize() {
-                isMobile = window.innerWidth < 768;
-                const dpr = window.devicePixelRatio || 1;
-                width = window.innerWidth;
-                height = window.innerHeight;
-                canvas.width = width * dpr;
-                canvas.height = height * dpr;
-                canvas.style.width = `${width}px`;
-                canvas.style.height = `${height}px`;
-                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-                initParticles();
-            }
-            function initParticles() {
-                const count = isMobile ? 30 : 80;
-                particles = [];
-                for (let i = 0; i < count; i++) particles.push({
-                    x: Math.random() * width, y: Math.random() * height,
-                    vx: (Math.random() - 0.5) * particleSpeed, vy: (Math.random() - 0.5) * particleSpeed,
-                    radius: Math.random() * 1.5 + 0.5, baseRadius: Math.random() * 1.5 + 0.5
-                });
-            }
-            window.addEventListener('pointermove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; });
-            window.addEventListener('pointerleave', () => { mouse.x = null; mouse.y = null; });
-            window.addEventListener('pointerdown', (e) => {
-                if (clicks.length >= 5) clicks.shift();
-                clicks.push({ x: e.clientX, y: e.clientY, radius: 0, maxRadius: isMobile ? 100 : 200, opacity: 0.5 });
-            });
-            function animate() {
-                if (isPaused) return;
-                ctx.clearRect(0, 0, width, height);
-                const lineDistance = isMobile ? 80 : 120;
-                particles.forEach((p, i) => {
-                    p.x += p.vx; p.y += p.vy;
-                    if (p.x < 0 || p.x > width) p.vx *= -1;
-                    if (p.y < 0 || p.y > height) p.vy *= -1;
-                    if (mouse.x !== null && mouse.y !== null) {
-                        const dxMouse = p.x - mouse.x, dyMouse = p.y - mouse.y;
-                        const distMouse = Math.sqrt(dxMouse * dxMouse + dyMouse * dyMouse);
-                        if (distMouse < mouse.radius && distMouse > 0) {
-                            const force = (mouse.radius - distMouse) / mouse.radius;
-                            p.x += (dxMouse / distMouse) * force * 2;
-                            p.y += (dyMouse / distMouse) * force * 2;
-                        }
-                    }
-                    let isHit = false;
-                    clicks.forEach((click) => {
-                        const dxClick = p.x - click.x, dyClick = p.y - click.y;
-                        if (Math.abs(Math.sqrt(dxClick * dxClick + dyClick * dyClick) - click.radius) < 30) isHit = true;
-                    });
-                    ctx.fillStyle = isHit ? `rgba(${accentColor}, 0.8)` : `rgba(${baseColor}, 0.4)`;
-                    p.radius = isHit ? p.baseRadius * 2 : p.baseRadius;
-                    ctx.beginPath(); ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2); ctx.fill();
-                    for (let j = i + 1; j < particles.length; j++) {
-                        const p2 = particles[j], dx = p.x - p2.x, dy = p.y - p2.y;
-                        const dist = Math.sqrt(dx * dx + dy * dy);
-                        if (dist < lineDistance) {
-                            let lineHighlight = false;
-                            clicks.forEach((click) => {
-                                const midX = (p.x + p2.x) / 2, midY = (p.y + p2.y) / 2;
-                                if (Math.abs(Math.sqrt((midX - click.x) ** 2 + (midY - click.y) ** 2) - click.radius) < 20) lineHighlight = true;
-                            });
-                            const opacity = 0.15 - (dist / lineDistance) * 0.15;
-                            ctx.beginPath();
-                            ctx.strokeStyle = lineHighlight ? `rgba(${accentColor}, ${opacity * 2})` : `rgba(${baseColor}, ${opacity})`;
-                            ctx.lineWidth = 0.5; ctx.moveTo(p.x, p.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
-                        }
-                    }
-                });
-                for (let i = clicks.length - 1; i >= 0; i--) {
-                    const click = clicks[i]; click.radius += 4; click.opacity -= 0.01;
-                    ctx.beginPath(); ctx.arc(click.x, click.y, click.radius, 0, Math.PI * 2);
-                    ctx.strokeStyle = `rgba(${accentColor}, ${click.opacity})`; ctx.lineWidth = 2; ctx.stroke();
-                    if (click.radius > click.maxRadius || click.opacity <= 0) clicks.splice(i, 1);
-                }
-                animationFrameId = requestAnimationFrame(animate);
-            }
-            document.addEventListener('visibilitychange', () => {
-                if (document.hidden) { isPaused = true; cancelAnimationFrame(animationFrameId); }
-                else { isPaused = false; animate(); }
-            });
-            window.addEventListener('resize', resize);
-            resize(); animate();
-        });
-    </script>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+<div class="container">
+<div class="utility-bar"><button class="language-switch" id="language-switch" type="button" aria-label="Switch language to English"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><span id="language-label">EN</span></button></div>
+<header><img src="avatar.jpg" alt="covermagic" class="avatar"><div class="bio"><h1>covermagic</h1><div class="role" data-i18n="role">Младший специалист по кибербезопасности</div><div class="tagline" data-i18n="tagline">Пишу системные утилиты, исследую сети и ищу уязвимости.</div><div class="links"><a href="https://github.com/covermagic" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://t.me/ural_tourists" target="_blank" rel="noopener noreferrer">Telegram</a><a href="mailto:covermagic.dev@gmail.com">Email</a></div></div></header>
+<section><h2 class="section-title" data-i18n="aboutTitle">Обо мне</h2><div class="about-text"><p data-i18n="aboutOne">Занимаюсь кибербезопасностью с упором на системное программирование и анализ уязвимостей. Изучаю архитектуру Windows и Linux, пишу инструменты для мониторинга и защиты информации.</p><p data-i18n="aboutTwo">Постоянно учусь новому и открыт к сложным задачам в сфере информационной безопасности.</p></div></section>
+<section><h2 class="section-title" data-i18n="stackTitle">Стек технологий</h2><div class="stack-panel"><p class="stack-intro" data-i18n="stackIntro">Инструменты и технологии, с которыми я работаю и развиваюсь.</p><div class="stack-grid">
+<div class="stack-item"><span class="stack-icon">C++</span><span class="stack-name">C++<span class="stack-group" data-i18n="systems">Системное программирование</span></span></div><div class="stack-item"><span class="stack-icon">Py</span><span class="stack-name">Python<span class="stack-group" data-i18n="scripting">Скрипты и автоматизация</span></span></div><div class="stack-item"><span class="stack-icon">API</span><span class="stack-name">WinAPI<span class="stack-group" data-i18n="windowsApi">Windows API</span></span></div><div class="stack-item"><span class="stack-icon">NET</span><span class="stack-name">WinSock2<span class="stack-group" data-i18n="networking">Сетевое программирование</span></span></div><div class="stack-item"><span class="stack-icon">♧</span><span class="stack-name">Linux<span class="stack-group" data-i18n="operatingSystem">Операционная система</span></span></div><div class="stack-item"><span class="stack-icon">&lt;/&gt;</span><span class="stack-name">Git<span class="stack-group" data-i18n="versionControl">Контроль версий</span></span></div><div class="stack-item"><span class="stack-icon">M</span><span class="stack-name">MITRE ATT&amp;CK<span class="stack-group" data-i18n="framework">Матрица техник и тактик</span></span></div></div></div></section>
+<section><h2 class="section-title" data-i18n="learningTitle">Сейчас изучаю</h2><ul class="learning-list"><li><a href="https://academy.cyberyozh.com/blog?category=osint" target="_blank" rel="noopener noreferrer" data-i18n="learningOsint">OSINT-разведка (курс от CyberYozh)</a></li><li><a href="https://learn.microsoft.com/ru-ru/cpp/windows/" target="_blank" rel="noopener noreferrer" data-i18n="learningCpp">Разработка системных утилит на C++ (MS Learn)</a></li><li><a href="https://www.coursera.org/learn/cybersecurity" target="_blank" rel="noopener noreferrer" data-i18n="learningSecurity">Основы кибербезопасности (Coursera)</a></li></ul></section>
+<section><h2 class="section-title" data-i18n="projectsTitle">Основные проекты</h2><div class="projects-grid">
+<div class="project-card featured"><div class="featured-badge" data-i18n="featured">Главный проект</div><div class="project-header"><div class="project-title">KRYPT-OS (PoC)</div><div class="project-stack">C++ / WinAPI</div></div><div class="project-desc" data-i18n="projectKrypt">Proof-of-Concept шифровальщика на C++. Обход защиты Windows, удаление теневых копий, вызов BSOD. Песочница Recorded Future присвоила образцу оценку 9/10 (Threat Level: Likely Malicious). Детали в PDF-отчете.</div><div class="project-links"><a href="Malware_Analysis_Report_KRYPT-OS.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="pdfReport">PDF-отчет</a><a href="https://github.com/covermagic/KRYPT-OS" target="_blank" rel="noopener noreferrer" class="btn">GitHub</a></div></div>
+<div class="project-card"><div class="project-header"><div class="project-title">Network Node Analyzer</div><div class="project-stack">C++ / WinSock2</div></div><div class="project-desc" data-i18n="projectNetwork">Консольный сниффер на C++. Перехватывает IP-пакеты, парсит заголовки (IP, протокол, размер) и выводит статистику в реальном времени.</div><div class="project-links"><a href="https://github.com/covermagic/network-node-analyzer" target="_blank" rel="noopener noreferrer" class="btn">GitHub</a></div></div>
+<div class="project-card"><div class="project-header"><div class="project-title">Process Injector (PoC)</div><div class="project-stack">C++ / Red Team</div></div><div class="project-desc" data-i18n="projectInjector">Proof-of-Concept внедрения шелл-кода в адресное пространство процесса (notepad.exe). Демонстрирует VirtualAllocEx, WriteProcessMemory и CreateRemoteThread с динамическим получением адреса функции.</div><div class="project-links"><a href="https://github.com/covermagic/Advanced-Process-Injector" target="_blank" rel="noopener noreferrer" class="btn">GitHub</a></div></div>
+<div class="project-card"><div class="project-header"><div class="project-title">Linux File Integrity Monitor</div><div class="project-stack">C++ / Linux</div></div><div class="project-desc" data-i18n="projectLinux">Инструмент для мониторинга изменений файловой системы в реальном времени через API <code>inotify</code>. Основа для HIDS (Host-based Intrusion Detection System).</div><div class="project-links"><a href="https://github.com/covermagic/linux-file-monitor" target="_blank" rel="noopener noreferrer" class="btn">GitHub</a></div></div></div></section>
+<section><h2 class="section-title" data-i18n="contactsTitle">Контакты</h2><div class="contacts-box"><div class="contacts-links"><a href="https://github.com/covermagic" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://t.me/ural_tourists" target="_blank" rel="noopener noreferrer">Telegram</a><a href="mailto:covermagic.dev@gmail.com">covermagic.dev@gmail.com</a></div><div class="contacts-note" data-i18n="contactNote">Готов к предложениям, вопросам и совместным проектам в сфере ИБ.</div><hr class="contact-divider">
+<form class="contact-form" id="contact-form"><div class="form-field"><label for="contact-name" data-i18n="formName">Ваше имя</label><input id="contact-name" name="name" type="text" autocomplete="name" maxlength="80" required placeholder="Имя"></div><div class="form-field"><label for="contact-email" data-i18n="formEmail">Ваш email для ответа</label><input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="name@example.com"></div><div class="form-field full-width"><label for="contact-topic" data-i18n="formTopic">Тема</label><select id="contact-topic" name="topic" required><option value="" data-i18n="formChoose">Выберите тему</option><option value="Job opportunity" data-i18n="formJob">Предложение о работе</option><option value="Project collaboration" data-i18n="formCollab">Совместный проект</option><option value="Question" data-i18n="formQuestion">Вопрос</option><option value="Other" data-i18n="formOther">Другое</option></select></div><div class="form-field full-width"><label for="contact-message" data-i18n="formMessage">Сообщение</label><textarea id="contact-message" name="message" minlength="10" maxlength="3000" required placeholder="Расскажите, чем я могу помочь..."></textarea></div><div class="form-actions"><button class="btn btn-primary" type="submit" data-i18n="formSubmit">Подготовить письмо</button><span class="form-hint" data-i18n="formHint">Откроется ваше почтовое приложение — сообщение можно проверить перед отправкой.</span><p class="form-status" id="form-status" role="status" aria-live="polite"></p></div></form></div></section>
+<footer><p>© 2026 covermagic. <span>Zero trust.</span></p></footer>
+</div>
+<script>
+const translations={en:{role:'Junior Cybersecurity Specialist',tagline:'I build system utilities, explore networks, and study vulnerabilities.',aboutTitle:'About me',aboutOne:'I focus on cybersecurity, with an emphasis on systems programming and vulnerability analysis. I study Windows and Linux internals and build tools for monitoring and information security.',aboutTwo:'I am always learning and open to challenging information security projects.',stackTitle:'Tech Stack',stackIntro:'Tools and technologies I work with and continue to develop in.',systems:'Systems programming',scripting:'Scripting & automation',windowsApi:'Windows API',networking:'Network programming',operatingSystem:'Operating system',versionControl:'Version control',framework:'Tactics & techniques framework',learningTitle:'Currently learning',learningOsint:'OSINT (CyberYozh course)',learningCpp:'C++ systems utility development (MS Learn)',learningSecurity:'Cybersecurity fundamentals (Coursera)',projectsTitle:'Featured projects',featured:'Featured project',pdfReport:'PDF report',projectKrypt:'A C++ ransomware proof of concept. Demonstrates Windows security evasion, shadow copy removal, and triggering a BSOD. Recorded Future sandbox rated the sample 9/10 (Threat Level: Likely Malicious). See the PDF report for details.',projectNetwork:'A C++ console network analyzer that captures IP packets, parses headers (IP, protocol, size), and displays real-time statistics.',projectInjector:'A proof of concept demonstrating code injection into a process address space (notepad.exe), including VirtualAllocEx, WriteProcessMemory, and CreateRemoteThread with dynamic function address resolution.',projectLinux:'A tool for real-time filesystem change monitoring using the <code>inotify</code> API. A foundation for a HIDS (Host-based Intrusion Detection System).',contactsTitle:'Contact',contactNote:'Open to opportunities, questions, and collaborative information security projects.',formName:'Your name',formEmail:'Your email for a reply',formTopic:'Subject',formChoose:'Choose a subject',formJob:'Job opportunity',formCollab:'Project collaboration',formQuestion:'Question',formOther:'Other',formMessage:'Message',formSubmit:'Prepare email',formHint:'Your email app will open so you can review the message before sending.',formPlaceholderName:'Name',formPlaceholderMessage:'Tell me how I can help...',formStatus:'Opening your email app…',formFallback:'If your email app did not open, email covermagic.dev@gmail.com directly.'},ru:{role:'Младший специалист по кибербезопасности',tagline:'Пишу системные утилиты, исследую сети и ищу уязвимости.',aboutTitle:'Обо мне',aboutOne:'Занимаюсь кибербезопасностью с упором на системное программирование и анализ уязвимостей. Изучаю архитектуру Windows и Linux, пишу инструменты для мониторинга и защиты информации.',aboutTwo:'Постоянно учусь новому и открыт к сложным задачам в сфере информационной безопасности.',stackTitle:'Стек технологий',stackIntro:'Инструменты и технологии, с которыми я работаю и развиваюсь.',systems:'Системное программирование',scripting:'Скрипты и автоматизация',windowsApi:'Windows API',networking:'Сетевое программирование',operatingSystem:'Операционная система',versionControl:'Контроль версий',framework:'Матрица техник и тактик',learningTitle:'Сейчас изучаю',learningOsint:'OSINT-разведка (курс от CyberYozh)',learningCpp:'Разработка системных утилит на C++ (MS Learn)',learningSecurity:'Основы кибербезопасности (Coursera)',projectsTitle:'Основные проекты',featured:'Главный проект',pdfReport:'PDF-отчет',projectKrypt:'Proof-of-Concept шифровальщика на C++. Обход защиты Windows, удаление теневых копий, вызов BSOD. Песочница Recorded Future присвоила образцу оценку 9/10 (Threat Level: Likely Malicious). Детали в PDF-отчете.',projectNetwork:'Консольный сниффер на C++. Перехватывает IP-пакеты, парсит заголовки (IP, протокол, размер) и выводит статистику в реальном времени.',projectInjector:'Proof-of-Concept внедрения шелл-кода в адресное пространство процесса (notepad.exe). Демонстрирует VirtualAllocEx, WriteProcessMemory и CreateRemoteThread с динамическим получением адреса функции.',projectLinux:'Инструмент для мониторинга изменений файловой системы в реальном времени через API <code>inotify</code>. Основа для HIDS (Host-based Intrusion Detection System).',contactsTitle:'Контакты',contactNote:'Готов к предложениям, вопросам и совместным проектам в сфере ИБ.',formName:'Ваше имя',formEmail:'Ваш email для ответа',formTopic:'Тема',formChoose:'Выберите тему',formJob:'Предложение о работе',formCollab:'Совместный проект',formQuestion:'Вопрос',formOther:'Другое',formMessage:'Сообщение',formSubmit:'Подготовить письмо',formHint:'Откроется ваше почтовое приложение — сообщение можно проверить перед отправкой.',formPlaceholderName:'Имя',formPlaceholderMessage:'Расскажите, чем я могу помочь...',formStatus:'Открываем почтовое приложение…',formFallback:'Если почтовое приложение не открылось, напишите напрямую: covermagic.dev@gmail.com.'}};
+const languageButton=document.getElementById('language-switch'),languageLabel=document.getElementById('language-label');
+function setLanguage(language){const strings=translations[language];document.documentElement.lang=language;document.querySelectorAll('[data-i18n]').forEach((el)=>{const value=strings[el.dataset.i18n];if(value!==undefined)el.innerHTML=value;});languageLabel.textContent=language==='ru'?'EN':'RU';languageButton.setAttribute('aria-label',language==='ru'?'Switch language to English':'Переключить язык на русский');document.querySelector('meta[name="description"]').content=language==='ru'?'Портфолио covermagic: C++, системное программирование и кибербезопасность. Проекты для Windows и Linux.':'The portfolio of covermagic: C++, systems programming, and cybersecurity projects for Windows and Linux.';document.getElementById('contact-name').placeholder=strings.formPlaceholderName;document.getElementById('contact-message').placeholder=strings.formPlaceholderMessage;try{localStorage.setItem('portfolio-language',language)}catch(_){} }
+languageButton.addEventListener('click',()=>setLanguage(document.documentElement.lang==='ru'?'en':'ru'));let savedLanguage='ru';try{savedLanguage=localStorage.getItem('portfolio-language')||'ru'}catch(_){}if(savedLanguage==='en')setLanguage('en');
+document.getElementById('contact-form').addEventListener('submit',(event)=>{event.preventDefault();const form=event.currentTarget;if(!form.reportValidity())return;const data=new FormData(form),lang=document.documentElement.lang==='en'?'en':'ru';const subject=`${data.get('topic')} — Portfolio contact`;const body=`Name: ${data.get('name')}\nReply email: ${data.get('email')}\n\n${data.get('message')}`;document.getElementById('form-status').textContent=translations[lang].formStatus+' '+translations[lang].formFallback;window.location.href=`mailto:covermagic.dev@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;});
+document.addEventListener('DOMContentLoaded',()=>{const canvas=document.getElementById('bg-canvas'),ctx=canvas&&canvas.getContext('2d');if(!ctx||window.matchMedia('(prefers-reduced-motion: reduce)').matches){if(canvas)canvas.style.display='none';return}let w,h,parts=[],mouse={x:null,y:null},raf,paused=false;function resize(){const d=window.devicePixelRatio||1;w=innerWidth;h=innerHeight;canvas.width=w*d;canvas.height=h*d;canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(d,0,0,d,0,0);parts=Array.from({length:w<768?30:80},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,r:Math.random()*1.5+.5}))}function draw(){if(paused)return;ctx.clearRect(0,0,w,h);for(let i=0;i<parts.length;i++){const p=parts[i];p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;if(mouse.x!==null){const dx=p.x-mouse.x,dy=p.y-mouse.y,d=Math.hypot(dx,dy);if(d<150&&d>0){p.x+=dx/d*((150-d)/150)*2;p.y+=dy/d*((150-d)/150)*2}}ctx.fillStyle='rgba(148,163,184,.4)';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();for(let j=i+1;j<parts.length;j++){const q=parts[j],d=Math.hypot(p.x-q.x,p.y-q.y),limit=innerWidth<768?80:120;if(d<limit){ctx.strokeStyle=`rgba(148,163,184,${.15-d/limit*.15})`;ctx.lineWidth=.5;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()}}}raf=requestAnimationFrame(draw)}window.addEventListener('pointermove',e=>{mouse.x=e.clientX;mouse.y=e.clientY});window.addEventListener('pointerleave',()=>{mouse.x=null;mouse.y=null});document.addEventListener('visibilitychange',()=>{paused=document.hidden;if(paused)cancelAnimationFrame(raf);else draw()});window.addEventListener('resize',resize);resize();draw()});
+</script>
 </body>
 </html>
