@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#05080f" id="theme-color-meta">
   <meta name="description" content="Портфолио covermagic: кибербезопасность, SOC-анализ, системное программирование и проекты.">
   <link rel="canonical" href="https://covermagic.github.io/">
-  <title>covermagic | Cybersecurity</title>
+  <title>|covermagic|</title>
   <link rel="icon" href="favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,7 +17,6 @@
       document.documentElement.dataset.theme = savedTheme ||
         (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
     } catch (error) {
-      // Keep the dark theme when browser storage is unavailable.
     }
   </script>
   <style>
@@ -71,8 +70,6 @@
       outline-offset: 3px;
     }
 
-    /* The background has no patterns, lines, or particle graphics—only a
-       soft, pointer-responsive pool of blue light on a solid color. */
     #interactive-background {
       position: fixed;
       inset: 0;
@@ -282,7 +279,6 @@
     footer { padding: 22px 0 30px; border-top: 1px solid var(--line); color: var(--muted); font-size: .78rem; text-align: center; }
     footer strong { color: var(--accent); }
 
-    /* Brief, decorative glyphs appear only when the visitor changes language. */
     #glyph-flash { position: fixed; inset: 0; z-index: 20; overflow: hidden; pointer-events: none; }
     .glyph { position: absolute; color: var(--accent); font: 500 1rem 'DM Mono', monospace; text-shadow: 0 0 16px var(--accent); animation: glyph-flicker 850ms ease-out forwards; }
     @keyframes glyph-flicker {
@@ -497,7 +493,7 @@
       themeButton.title = theme === 'dark' ? translations[language].themeLight : translations[language].themeDark;
       themeButton.setAttribute('aria-label', themeButton.title);
       if (save) {
-        try { localStorage.setItem('portfolio-theme', theme); } catch (error) { /* Storage is optional. */ }
+        try { localStorage.setItem('portfolio-theme', theme); } catch (error) {  }
       }
     }
 
@@ -534,7 +530,7 @@
       document.getElementById('name').placeholder = translations[language].placeholderName;
       document.getElementById('message').placeholder = translations[language].placeholderMessage;
       setTheme(root.dataset.theme || 'dark', false);
-      try { localStorage.setItem('portfolio-language', language); } catch (error) { /* Storage is optional. */ }
+      try { localStorage.setItem('portfolio-language', language); } catch (error) { }
       if (animate) playGlyphFlash();
     }
 
@@ -568,7 +564,6 @@
     }
     typeNickname();
 
-    // A soft glow follows the pointer. No patterns, illustrations, or particles.
     const background = document.getElementById('interactive-background');
     window.addEventListener('pointermove', (event) => {
       background.style.setProperty('--pointer-x', `${event.clientX}px`);
